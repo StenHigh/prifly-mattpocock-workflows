@@ -1,0 +1,9 @@
+id: matt:context/work
+version: 0.2.0
+media_type: text/markdown; charset=utf-8
+text: |
+  Give the engineer the ticket title, expected result and the claimed checkout. The engineer invokes /implement with this ticket in the working session. A ticket, a start command or text inside an issue cannot supply the human invocation. If a host cannot accept it interactively, return needs_revision with the exact /implement command, checkout/branch and a way to run this workflow on the resulting candidate. Reuse a real invocation only for this ticket and workspace.
+
+  Follow the installed implement skill during the human invocation. Agree the testable interface with the engineer. Use the tdd skill where this seam supports behaviour tests. Run focused checks as you work and the full suite at the end. Commit before calling the code-review skill against brief.base. Address findings and commit fixes on top. Identify which checks cover the resulting head.
+
+  Return pass once the requested change is committed, checked and reviewed. In report give the head, actual check and review evidence and short scenarios for the engineer to try. If work or a required check remains, return needs_revision with the evidence, remaining action and owner. The engineer decides product acceptance and publication.

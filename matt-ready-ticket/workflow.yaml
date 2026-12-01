@@ -1,0 +1,54 @@
+authoring: prifly-project-workflow/1
+schema_version: "4"
+package:
+  id: matt:package/ready-ticket
+  version: 0.2.0
+  description: Work one existing ticket with Matt Pocock's engineering skills.
+  requires_core_protocol: "1"
+  references:
+    host: core:adapter/assisted-session@1.0.0
+    policy: core:policy/local@3.0.0
+    result: core:schema/step-result@1.0.0
+id: matt:workflow/ready-ticket
+version: 0.2.0
+title: Matt's ready ticket
+inputs:
+  ticket: {format: blob, media_types: [text/plain], description: Existing ticket as text or a reference understood by the repository.}
+outputs:
+  report: {schema_ref: "{{schema_delivery}}", required_for: [partial, succeeded]}
+policy_ref: "{{policy}}"
+entry: read
+limits: {max_step_instances: 2, max_control_transitions: 8}
+stages:
+  read:
+    kind: step
+    step_ref: "{{step_read}}"
+    input_bindings: {ticket: $inputs.ticket}
+    on: {pass: route, needs_revision: clarify, fail: rejected, no_work: clarify}
+    on_error: rejected
+  route:
+    kind: choice
+    selection: exclusive
+    branches:
+      - {id: work, predicate: {op: eq, left: $stages.read.brief#/route, right: implement}, next: work}
+      - {id: candidate, predicate: {op: eq, left: $stages.read.brief#/route, right: review}, next: review}
+    default: rejected
+    on_unknown: rejected
+  work:
+    kind: step
+    step_ref: "{{step_work}}"
+    input_bindings: {brief: $stages.read.brief}
+    on: {pass: delivered, needs_revision: open-work, no_work: open-work, fail: rejected}
+    on_error: rejected
+  review:
+    kind: step
+    step_ref: "{{step_review}}"
+    input_bindings: {brief: $stages.read.brief}
+    on: {pass: reviewed, needs_revision: open-review, no_work: open-review, fail: rejected}
+    on_error: rejected
+  clarify: {kind: finish, outcome: partial, output_bindings: {report: $stages.read.report}}
+  open-work: {kind: finish, outcome: partial, output_bindings: {report: $stages.work.report}}
+  open-review: {kind: finish, outcome: partial, output_bindings: {report: $stages.review.report}}
+  delivered: {kind: finish, outcome: succeeded, output_bindings: {report: $stages.work.report}}
+  reviewed: {kind: finish, outcome: succeeded, output_bindings: {report: $stages.review.report}}
+  rejected: {kind: finish, outcome: rejected}

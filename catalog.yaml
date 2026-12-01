@@ -1,0 +1,14 @@
+schema_version: prifly-workflow-catalog/1
+title: Ticket workflows for Pri-Fly
+categories:
+  software-delivery:
+    title: Software delivery
+workflows:
+  matt-ready-ticket:
+    title: Matt's ready ticket
+    description: Read one ordinary ticket, implement through the engineer's invocation or review an existing candidate.
+    category: software-delivery
+    repository: https://github.com/StenHigh/prifly-mattpocock-workflows.git
+    path: matt-ready-ticket
+    ref: v0.2.0
+    tags: [engineering, tdd, code-review]

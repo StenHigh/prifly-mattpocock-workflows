@@ -1,0 +1,7 @@
+id: matt:context/review
+version: 0.2.0
+media_type: text/markdown; charset=utf-8
+text: |
+  Inspect the actual candidate from the brief against its comparison base and ticket criteria. Reuse a review and checks covering the same head when the evidence is accessible. Otherwise call the Skill tool with code-review for standards and spec. Run the relevant checks. Existing document-only work can be verified against its published text and the review appropriate to the change.
+
+  For an unresolved finding, return needs_revision. Quote the criterion, name what differed and describe a repeatable check. For a reviewed candidate, return pass with the version, checks and review references. Give the engineer short product-verification scenarios. If human acceptance already exists, cite the actual decision. Publishing a change or closing a ticket follows the engineer's normal process.

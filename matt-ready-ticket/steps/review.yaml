@@ -1,0 +1,15 @@
+authoring: prifly-step/2
+id: matt:step/review
+version: 0.2.0
+title: Review the existing candidate
+kind: worker
+inputs:
+  brief: {schema_ref: "{{schema_brief}}"}
+outputs:
+  report: {schema_ref: "{{schema_delivery}}", required_for: [pass, needs_revision, no_work]}
+executor: {adapter_ref: "{{host}}", operation: session}
+instructions_ref: "{{context_review}}"
+session_limits: {active_timeout_ms: null}
+repository_workspace: read_only
+effects: {class: none, retry_class: never}
+result_schema_ref: "{{result}}"

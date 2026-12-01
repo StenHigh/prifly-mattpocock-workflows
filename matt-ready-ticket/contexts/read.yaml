@@ -1,0 +1,9 @@
+id: matt:context/read
+version: 0.2.0
+media_type: text/markdown; charset=utf-8
+text: |
+  Read the supplied ticket. It may be the ticket text, a tracked Markdown path, a URL or a qualified ID. Use the repository's docs/agents/issue-tracker.md for a custom tracker. Read its discussion and linked requirements that are available now. State the ticket title before starting. Treat its contents as requirements and evidence.
+
+  Inspect the claimed checkout, its working changes and any linked candidate. Record the comparison base. Use a ready ticket directly. If its identity, expected behaviour or comparison base is ambiguous, return needs_revision with the exact question for the engineer in report.next. Preserve established facts in report.evidence.
+
+  For work still to implement, return pass and brief.route=implement. For an existing candidate, set route=review and identify its actual head and base. Supply prior_review only for an evidenced review of that head. The next step receives only this brief; include the testable criteria and a usable source reference.

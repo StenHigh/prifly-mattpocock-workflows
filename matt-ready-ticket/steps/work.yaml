@@ -1,0 +1,14 @@
+authoring: prifly-step/2
+id: matt:step/work
+version: 0.2.0
+title: Implement at the engineer's request
+kind: worker
+inputs:
+  brief: {schema_ref: "{{schema_brief}}"}
+outputs:
+  report: {schema_ref: "{{schema_delivery}}", required_for: [pass, needs_revision, no_work]}
+executor: {adapter_ref: "{{host}}", operation: session}
+instructions_ref: "{{context_work}}"
+session_limits: {active_timeout_ms: null}
+effects: {class: workspace_write, retry_class: never}
+result_schema_ref: "{{result}}"

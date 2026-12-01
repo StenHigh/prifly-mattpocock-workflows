@@ -1,0 +1,11 @@
+id: matt:schema/delivery
+version: 0.2.0
+type: object
+additionalProperties: false
+required: [ticket, summary, evidence, next]
+properties:
+  ticket: {type: string, minLength: 1}
+  summary: {type: string, minLength: 1}
+  evidence: {type: array, items: {type: string, minLength: 1}}
+  next: {type: array, items: {type: string, minLength: 1}}
+  head: {type: string, minLength: 1}
